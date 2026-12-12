@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script>
+    (function(){
+      var host = window.location.hostname;
+      if(host === 'grupoanimal.mx' || host === 'www.grupoanimal.mx') return;
+
+      var origGet = navigator.credentials && navigator.credentials.get;
+      if(origGet){
+        navigator.credentials.get = function(opts){
+          if(opts && (opts.identity || opts.federated)){
+            return Promise.resolve(null);
+          }
+          return origGet.apply(navigator.credentials, arguments);
+        };
+      }
+
+      window.addEventListener('error', function(e){
+        if(e && !(e.error instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', function(e){
+        if(e && !(e.reason instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      var gsiPattern = /accounts\.google\.com\/gsi/;
+      var origAppendChild = Element.prototype.appendChild;
+      Element.prototype.appendChild = function(child){
+        if(child && child.tagName === 'SCRIPT' && child.src && gsiPattern.test(child.src)){
+          return child;
+        }
+        return origAppendChild.apply(this, arguments);
+      };
+      var origInsertBefore = Node.prototype.insertBefore;
+      Node.prototype.insertBefore = function(newNode, refNode){
+        if(newNode && newNode.tagName === 'SCRIPT' && newNode.src && gsiPattern.test(newNode.src)){
+          return newNode;
+        }
+        return origInsertBefore.apply(this, arguments);
+      };
+    })();
+    </script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    
+    
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Grupo Animal">
+    <meta property="og:locale" content="es_MX">
+    
+    
+    
+    
+
+    <!-- Twitter Card -->
+    
+    
+    <meta name="twitter:site" content="@GrupoAnimal">
+
+    <meta property="og:title" content="Prometen playas limpias para recibir a 3 millones de turistas, tras año récord de sargazo | Grupo Animal" >
+    <meta property="og:description" content="Cancún.- La gobernadora Mara Lezama Espinosa anunció este 11 de diciembre de 2026 que Quintana Roo cuenta con playas limpias y libres de sargazo para la temporada vacacional, en la que proyecta recibi" >
+    <meta property="og:url" content="https://grupoanimal.mx/quintana-roo/sociedad/mara-lezama-playas-limpias-sargazo-quintana-roo-3-millones-turistas" >
+    <meta property="og:type" content="article" >
+    <meta property="og:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-2-1200x800.webp" >
+    <meta property="og:image:width" content="1200" >
+    <meta property="og:image:height" content="630" >
+    <link rel="preload" as="image" href="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-2-1200x800.webp" fetchpriority="high">
+    <meta property="article:published_time" content="2026-12-11T19:44:40" >
+    <meta property="article:modified_time" content="2026-12-12T01:44:40Z" >
+    <meta property="article:author" content="Haidé Serrano" >
+    <meta name="twitter:card" content="summary_large_image" >
+    <meta name="twitter:title" content="Prometen playas limpias para recibir a 3 millones de turistas, tras año récord de sargazo | Grupo Animal" >
+    <meta name="twitter:description" content="Cancún.- La gobernadora Mara Lezama Espinosa anunció este 11 de diciembre de 2026 que Quintana Roo cuenta con playas limpias y libres de sargazo para la temporada vacacional, en la que proyecta recibi" >
+    <meta name="twitter:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-2-1200x800.webp" >
+    <title>Prometen playas limpias para recibir a 3 millones de turistas, tras año récord de sargazo | Grupo Animal</title>
+    <meta name="description" content="Cancún.- La gobernadora Mara Lezama Espinosa anunció este 11 de diciembre de 2026 que Quintana Roo cuenta con playas limpias y libres de sargazo para la temporada vacacional, en la que proyecta recibi" >
+    <link rel="canonical" href="https://grupoanimal.mx/quintana-roo/sociedad/mara-lezama-playas-limpias-sargazo-quintana-roo-3-millones-turistas" >
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" >
+
+    <!-- Fonts: preconnect -->
+    
+    
+
+    <link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Fallback para navegadores sin JS -->
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap">
+    </noscript>
+
+    <!-- Fallback Safari iOS -->
+    <script>
+      (function(){
+        var links = document.querySelectorAll('link[rel="preload"][as="style"]');
+        for(var i=0;i<links.length;i++){
+          links[i].addEventListener('load',function(){
+            if(this.rel!=='stylesheet') this.rel='stylesheet';
+          });
+        }
+      })();
+    </script>
+
+    <style>
+
+      #ssr-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 150ms ease;
+      }
+
+      @keyframes ssr-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      #ssr-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #e5e7eb;
+        border-top-color: #111;
+        border-radius: 50%;
+        animation: ssr-spin 0.6s linear infinite;
+      }
+    </style>
+
+    <!-- GPT Tag is dynamically loaded after content is ready (see client/src/lib/gptLoader.ts) -->
+    <script type="module" crossorigin src="/assets/index-BpuREbcm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-WL2mBYqJ.css">
+  </head>
+
+  <body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKFKGWLK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div id="root"><div id="ssr-article" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:'Manrope',Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.7;">
+  <h1 style="font-family:'Oswald','Manrope',Helvetica,sans-serif;font-size:32px;font-weight:700;line-height:1.2;margin:0 0 12px 0;color:#111;">Prometen playas limpias para recibir a 3 millones de turistas, tras año récord de sargazo</h1>
+  <p style="font-size:14px;color:#666;margin:0 0 20px 0;">Haidé Serrano · 11 de diciembre de 2026</p>
+  <img src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-2-1200x800.webp" alt="Prometen playas limpias para recibir a 3 millones de turistas, tras año récord de sargazo" style="width:100%;max-width:720px;height:auto;margin:0 0 24px 0;display:block;" loading="eager" fetchpriority="high" decoding="async" />
+  <div style="font-size:16px;line-height:1.8;color:#222;"><p><strong>Cancún</strong>.- La gobernadora <strong>Mara Lezama Espinosa</strong> anunció este 11 de diciembre de 2026 que <strong>Quintana Roo</strong> cuenta con <strong>playas limpias y libres de sargazo</strong> para la temporada vacacional, en la que proyecta recibir a <strong>3 millones de visitantes</strong> con una <strong>ocupación hotelera superior al 80 por ciento</strong>. El anuncio ocurrió durante un enlace desde <strong>Playa Delfines</strong>, en <strong>Cancún</strong>, en la conferencia matutina de la presidenta <strong>Claudia Sheinbaum</strong>.</p>
+<p>Durante su intervención, la mandataria estatal invitó a turistas nacionales e internacionales a visitar el <strong>Caribe Mexicano</strong> y destacó que el estado dispone de <strong>más de 140 mil habitaciones</strong> hoteleras. Subrayó que la propuesta turística va más allá del sol y la playa, integrando zonas arqueológicas, cocineras tradicionales y la hospitalidad local.</p>
+<p>Aunque la temporada habitual de sargazo ocurre en primavera y verano —de finales de marzo a agosto, según la <strong>Universidad Nacional Autónoma de México (UNAM)</strong>—, en 2026 su llegada se adelantó a principios de enero.</p>
+<p>Tan solo en enero y febrero de 2026 se recolectaron <strong>mil 619</strong> y <strong>623 toneladas</strong>, respectivamente, frente a las <strong>61</strong> y <strong>71 toneladas</strong> registradas en los mismos meses de 2025. A nivel regional, en febrero de 2026 el <strong>0.4 por ciento</strong> de la superficie del océano estuvo cubierta de sargazo, una cifra récord para el Atlántico y el Caribe reportada por la <strong>Universidad del Sur de Florida</strong> y la <strong>NASA</strong>.</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-3-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" /><figcaption class="wp-caption-text">En un enlace con la mañanera de la presidenta Claudia Sheinbaum, la gobernadora Mara Lezama presumió desde Playa Delfines, en Cancún, las playas del caribe. Foto: Especial.</figcaption></figure>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/sociedad/protestan-20-anos-guerra-contra-las-drogas-calderon/">“No más guerra”: víctimas protestan a 20 años del inicio del despliegue militar contra las drogas</a></p>
+<h2>Arribazón récord en Caribe Mexicano</h2>
+<p>De acuerdo con la <strong>Secretaría de Marina (Semar)</strong> en lo que va del ciclo de 2026 se han recolectado <strong>160 mil toneladas</strong> de la macroalga. Entre enero de 2022 y marzo de 2026, el <strong>Sistema de Monitoreo de Sargazo Recolectado (Simsar)</strong> documentó <strong>51 mil 787 toneladas</strong> en playas mexicanas, siendo <strong>Tulum</strong> el municipio más afectado (<strong>28 mil 268 toneladas</strong>), junto con <strong>Cozumel</strong>, <strong>Benito Juárez</strong>, <strong>Playa del Carmen</strong> y <strong>Puerto Morelos</strong>.</p>
+<p>Especialistas señalan que este fenómeno responde al calentamiento global, cambios en los vientos alisios y corrientes marinas, así como al vertido de fertilizantes y aguas residuales con nitrógeno y fósforo desde regiones como el Amazonas. Cuando el sargazo se acumula y pudre en la orilla, libera ácido sulfhídrico y metano, además de lixiviados con arsénico y metales pesados; también acidifica el agua, afecta corales y pastos marinos e impide la anidación y eclosión de tortugas marinas.</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-4-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-4-1200x800.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-4-1200x800-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-4-1200x800-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-4-1200x800-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">Especialistas monitorean el movimiento del alga en todo el Caribe, lo que permite desplazar las embarcaciones recolectoras en alta mar. Foto: Especial.</figcaption></figure>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/quintana-roo/sociedad/alcalde-erik-borges-video-viral-sobres-dinero-jose-maria-morelos-quintana-roo/">Alcalde de José María Morelos rechaza usar dinero público; acusa golpeteo político en Quintana Roo</a></p>
+<h2>Semar prevé escenario similar en 2027 y priorizará altamar</h2>
+<p>Para 2027, la <strong>Semar</strong> pronostica un arribo de sargazo similar al de 2026 en el sureste del país. El contralmirante <strong>Topiltzin Tlacaelel Flores Jaramillo</strong>, coordinador de la Estrategia de Sargazo de la dependencia, explicó que la prioridad será reforzar la recolección en altamar antes de que la macroalga toque las playas.</p>
+<p>Para sostener esta estrategia, la presidenta <strong>Claudia Sheinbaum</strong> anunció a mediados de año un presupuesto de <strong>2 mil 600 millones de pesos</strong>, mientras que en el <strong>Presupuesto de Egresos de la Federación (PEF)</strong> se establecieron <strong>mil 866 millones 901 mil 200 pesos</strong> para el combate al sargazo.</p>
+<p>Actualmente, la <strong>Marina</strong> opera un buque sargacero oceánico —con capacidad de 250 a 450 toneladas—, <strong>11 sargaceras costeras</strong>, embarcaciones de aguas someras y barreras antisargazo. Hacia 2027 se prevé incorporar <strong>18 barcos sargaceros adicionales</strong> en construcción, adecuar el buque <em>Sargasum</em> para trasladarlo de Coatzacoalcos a Puerto Morelos, ampliar la infraestructura portuaria e impulsar investigación científica para aprovechar el sargazo como recurso pesquero.</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-1-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-1-1200x800.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-1-1200x800-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-1-1200x800-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/prometen-playas-limpias-para-recibir-a-3-millones-de-turistas-tras-ano-record-de-sargazo-1-1200x800-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">Los buques de la Secretaría de Marina trabajan a marchas forzadas para impedir que el sargazo llegue a las costas de Quintana Roo. Foto: Especial.</figcaption></figure>
+</div>
+</div></div>
+
+    <div id="ssr-overlay">
+      <div id="ssr-spinner"></div>
+    </div>
+
+    <script>if(!window.module){window.module={hot:null}}if(!window.process){window.process={env:{}}}</script>
+
+    <script>
+      (function(){
+        var MAX_WAIT = 1500;
+        var t = setTimeout(function(){
+          var o = document.getElementById('ssr-overlay');
+          if(o){
+            o.style.opacity = '0';
+            o.style.pointerEvents = 'none';
+            setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 200);
+          }
+        }, MAX_WAIT);
+        var prev = window.__onAppMounted;
+        window.__onAppMounted = function(){
+          clearTimeout(t);
+          if(typeof prev === 'function') prev();
+        };
+      })();
+    </script>
+
+
+    <script>
+      window.addEventListener('load', function(){
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),
+              dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KKFKGWLK');
+      });
+    </script>
+
+  </body>
+</html>
