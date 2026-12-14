@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script>
+    (function(){
+      var host = window.location.hostname;
+      if(host === 'grupoanimal.mx' || host === 'www.grupoanimal.mx') return;
+
+      var origGet = navigator.credentials && navigator.credentials.get;
+      if(origGet){
+        navigator.credentials.get = function(opts){
+          if(opts && (opts.identity || opts.federated)){
+            return Promise.resolve(null);
+          }
+          return origGet.apply(navigator.credentials, arguments);
+        };
+      }
+
+      window.addEventListener('error', function(e){
+        if(e && !(e.error instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', function(e){
+        if(e && !(e.reason instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      var gsiPattern = /accounts\.google\.com\/gsi/;
+      var origAppendChild = Element.prototype.appendChild;
+      Element.prototype.appendChild = function(child){
+        if(child && child.tagName === 'SCRIPT' && child.src && gsiPattern.test(child.src)){
+          return child;
+        }
+        return origAppendChild.apply(this, arguments);
+      };
+      var origInsertBefore = Node.prototype.insertBefore;
+      Node.prototype.insertBefore = function(newNode, refNode){
+        if(newNode && newNode.tagName === 'SCRIPT' && newNode.src && gsiPattern.test(newNode.src)){
+          return newNode;
+        }
+        return origInsertBefore.apply(this, arguments);
+      };
+    })();
+    </script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    
+    
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Grupo Animal">
+    <meta property="og:locale" content="es_MX">
+    
+    
+    
+    
+
+    <!-- Twitter Card -->
+    
+    
+    <meta name="twitter:site" content="@GrupoAnimal">
+
+    <meta property="og:title" content="Detienen en el sur de Quintana Roo a cinco presuntos integrantes de &quot;Los Caborca&quot; | Grupo Animal" >
+    <meta property="og:description" content="Fuerzas federales, estatales y municipales detuvieron este 12 de diciembre a cinco presuntos integrantes de una célula criminal vinculada a la facción &amp;#8220;Los Caborca&amp;#8221; —brazo operativo del &amp;#" >
+    <meta property="og:url" content="https://grupoanimal.mx/quintana-roo/seguridad/detienen-quintana-roo-presuntos-integrantes-de-los-caborca" >
+    <meta property="og:type" content="article" >
+    <meta property="og:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/detienen-en-el-sur-de-quintana-roo-a-cinco-presuntos-integrantes-de-los-caborca-1-1200x800.webp" >
+    <meta property="og:image:width" content="1200" >
+    <meta property="og:image:height" content="630" >
+    <link rel="preload" as="image" href="https://storage.googleapis.com/bucket-ga/uploads/2026/12/detienen-en-el-sur-de-quintana-roo-a-cinco-presuntos-integrantes-de-los-caborca-1-1200x800.webp" fetchpriority="high">
+    <meta property="article:published_time" content="2026-12-14T05:00:28" >
+    <meta property="article:modified_time" content="2026-12-14T06:23:55Z" >
+    <meta property="article:author" content="Handel Aguilar" >
+    <meta name="twitter:card" content="summary_large_image" >
+    <meta name="twitter:title" content="Detienen en el sur de Quintana Roo a cinco presuntos integrantes de &quot;Los Caborca&quot; | Grupo Animal" >
+    <meta name="twitter:description" content="Fuerzas federales, estatales y municipales detuvieron este 12 de diciembre a cinco presuntos integrantes de una célula criminal vinculada a la facción &amp;#8220;Los Caborca&amp;#8221; —brazo operativo del &amp;#" >
+    <meta name="twitter:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/detienen-en-el-sur-de-quintana-roo-a-cinco-presuntos-integrantes-de-los-caborca-1-1200x800.webp" >
+    <title>Detienen en el sur de Quintana Roo a cinco presuntos integrantes de &quot;Los Caborca&quot; | Grupo Animal</title>
+    <meta name="description" content="Fuerzas federales, estatales y municipales detuvieron este 12 de diciembre a cinco presuntos integrantes de una célula criminal vinculada a la facción &amp;#8220;Los Caborca&amp;#8221; —brazo operativo del &amp;#" >
+    <link rel="canonical" href="https://grupoanimal.mx/quintana-roo/seguridad/detienen-quintana-roo-presuntos-integrantes-de-los-caborca" >
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" >
+
+    <!-- Fonts: preconnect -->
+    
+    
+
+    <link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Fallback para navegadores sin JS -->
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap">
+    </noscript>
+
+    <!-- Fallback Safari iOS -->
+    <script>
+      (function(){
+        var links = document.querySelectorAll('link[rel="preload"][as="style"]');
+        for(var i=0;i<links.length;i++){
+          links[i].addEventListener('load',function(){
+            if(this.rel!=='stylesheet') this.rel='stylesheet';
+          });
+        }
+      })();
+    </script>
+
+    <style>
+
+      #ssr-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 150ms ease;
+      }
+
+      @keyframes ssr-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      #ssr-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #e5e7eb;
+        border-top-color: #111;
+        border-radius: 50%;
+        animation: ssr-spin 0.6s linear infinite;
+      }
+    </style>
+
+    <!-- GPT Tag is dynamically loaded after content is ready (see client/src/lib/gptLoader.ts) -->
+    <script type="module" crossorigin src="/assets/index-BpuREbcm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-WL2mBYqJ.css">
+  </head>
+
+  <body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKFKGWLK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div id="root"><div id="ssr-article" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:'Manrope',Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.7;">
+  <h1 style="font-family:'Oswald','Manrope',Helvetica,sans-serif;font-size:32px;font-weight:700;line-height:1.2;margin:0 0 12px 0;color:#111;">Detienen en el sur de Quintana Roo a cinco presuntos integrantes de &quot;Los Caborca&quot;</h1>
+  <p style="font-size:14px;color:#666;margin:0 0 20px 0;">Handel Aguilar · 14 de diciembre de 2026</p>
+  <img src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/detienen-en-el-sur-de-quintana-roo-a-cinco-presuntos-integrantes-de-los-caborca-1-1200x800.webp" alt="Detienen en el sur de Quintana Roo a cinco presuntos integrantes de &quot;Los Caborca&quot;" style="width:100%;max-width:720px;height:auto;margin:0 0 24px 0;display:block;" loading="eager" fetchpriority="high" decoding="async" />
+  <div style="font-size:16px;line-height:1.8;color:#222;"><p>Fuerzas federales, estatales y municipales detuvieron este 12 de diciembre a cinco presuntos <strong>integrantes de una célula criminal vinculada a la facción “Los Caborca” —brazo operativo del “Cártel del Pacífico”</strong>—, además de asegurar un arsenal y tres vehículos en la zona sur del estado.</p>
+<p>El operativo se realizó en seguimiento a una alerta emitida el día 11 por el Centro de Control, Comando, Comunicación y Cómputo (C-5). De acuerdo con el informe de la X Región Militar y la 34/a. Zona Militar, el despliegue coordinado permitió ubicar a los sospechosos tras la movilización de la Guardia Nacional, el Ejército Mexicano, la Secretaría de Marina (Semar), la Fiscalía General del Estado (FGE) y las policías Estatal y Municipal.</p>
+<p>Durante la intervención, las autoridades aseguraron:</p>
+<ul>
+<li>7 armas de fuego (tres largas y cuatro cortas).</li>
+<li>10 cargadores y 80 cartuchos útiles.</li>
+<li>3 vehículos.</li>
+<li>Equipo táctico y teléfonos celulares.</li>
+</ul>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/detienen-en-el-sur-de-quintana-roo-a-cinco-presuntos-integrantes-de-los-caborca-2-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" /><figcaption class="wp-caption-text">Siete armas de fuego —tres largas y cuatro cortas—, cargadores, cartuchos útiles, celulares y equipo táctico quedaron a disposición de la FGE en Chetumal tras el despliegue coordinado en la zona sur. FOTO: FISCALÍA QUINTANA ROO</figcaption></figure>
+<p>Las autoridades destacaron que estas acciones forman parte de la Estrategia Nacional de Seguridad Pública para contener la actividad delictiva en una región habitualmente ajena a este tipo de despliegues armados.</p>
+<p><strong>Los cinco detenidos, junto con el armamento y las unidades decomisadas, quedaron a disposición de la FGE en Chetumal</strong> para integrar la carpeta de investigación, realizar los peritajes de ley y definir su situación jurídica.</p>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/quintana-roo/seguridad/madre-denuncia-revictimizacion-jueza-playa-del-carmen-nuevo-peritaje-abuso-infantil" target="_blank" rel="noopener">Jueza rechaza dictámenes oficiales de abuso infantil y ordena repetir peritaje en Playa del Carmen</a></p>
+<p>Finalmente, las comandancias militares señalaron que este golpe se suma a los resultados acumulados de la presente administración a nivel nacional, que registran más de 61 mil detenciones, así como el decomiso de cerca de 30 mil armas de fuego y 55 mil vehículos.</p>
+</div>
+</div></div>
+
+    <div id="ssr-overlay">
+      <div id="ssr-spinner"></div>
+    </div>
+
+    <script>if(!window.module){window.module={hot:null}}if(!window.process){window.process={env:{}}}</script>
+
+    <script>
+      (function(){
+        var MAX_WAIT = 1500;
+        var t = setTimeout(function(){
+          var o = document.getElementById('ssr-overlay');
+          if(o){
+            o.style.opacity = '0';
+            o.style.pointerEvents = 'none';
+            setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 200);
+          }
+        }, MAX_WAIT);
+        var prev = window.__onAppMounted;
+        window.__onAppMounted = function(){
+          clearTimeout(t);
+          if(typeof prev === 'function') prev();
+        };
+      })();
+    </script>
+
+
+    <script>
+      window.addEventListener('load', function(){
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),
+              dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KKFKGWLK');
+      });
+    </script>
+
+  </body>
+</html>
