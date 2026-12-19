@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script>
+    (function(){
+      var host = window.location.hostname;
+      if(host === 'grupoanimal.mx' || host === 'www.grupoanimal.mx') return;
+
+      var origGet = navigator.credentials && navigator.credentials.get;
+      if(origGet){
+        navigator.credentials.get = function(opts){
+          if(opts && (opts.identity || opts.federated)){
+            return Promise.resolve(null);
+          }
+          return origGet.apply(navigator.credentials, arguments);
+        };
+      }
+
+      window.addEventListener('error', function(e){
+        if(e && !(e.error instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', function(e){
+        if(e && !(e.reason instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      var gsiPattern = /accounts\.google\.com\/gsi/;
+      var origAppendChild = Element.prototype.appendChild;
+      Element.prototype.appendChild = function(child){
+        if(child && child.tagName === 'SCRIPT' && child.src && gsiPattern.test(child.src)){
+          return child;
+        }
+        return origAppendChild.apply(this, arguments);
+      };
+      var origInsertBefore = Node.prototype.insertBefore;
+      Node.prototype.insertBefore = function(newNode, refNode){
+        if(newNode && newNode.tagName === 'SCRIPT' && newNode.src && gsiPattern.test(newNode.src)){
+          return newNode;
+        }
+        return origInsertBefore.apply(this, arguments);
+      };
+    })();
+    </script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    
+    
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Grupo Animal">
+    <meta property="og:locale" content="es_MX">
+    
+    
+    
+    
+
+    <!-- Twitter Card -->
+    
+    
+    <meta name="twitter:site" content="@GrupoAnimal">
+
+    <meta property="og:title" content="Burnout en el paraíso: estrés laboral y depresión golpean a trabajadores turísticos de Quintana Roo | Grupo Animal" >
+    <meta property="og:description" content="Cancún.– Ante la llegada de la temporada invernal, miles de personas que sostienen la actividad hotelera, gastronómica y comercial de Quintana Roo enfrentan jornadas aceleradas que exponen su vulnerab" >
+    <meta property="og:url" content="https://grupoanimal.mx/quintana-roo/sociedad/quintana-roo-mayor-tasa-indicios-depresion-burnout-estres-laboral-turismo-jornadas-largas" >
+    <meta property="og:type" content="article" >
+    <meta property="og:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-2-1200x800.webp" >
+    <meta property="og:image:width" content="1200" >
+    <meta property="og:image:height" content="630" >
+    <link rel="preload" as="image" href="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-2-1200x800.webp" fetchpriority="high">
+    <meta property="article:published_time" content="2026-12-19T05:00:28" >
+    <meta property="article:modified_time" content="2026-12-19T04:08:09Z" >
+    <meta property="article:author" content="Haidé Serrano" >
+    <meta name="twitter:card" content="summary_large_image" >
+    <meta name="twitter:title" content="Burnout en el paraíso: estrés laboral y depresión golpean a trabajadores turísticos de Quintana Roo | Grupo Animal" >
+    <meta name="twitter:description" content="Cancún.– Ante la llegada de la temporada invernal, miles de personas que sostienen la actividad hotelera, gastronómica y comercial de Quintana Roo enfrentan jornadas aceleradas que exponen su vulnerab" >
+    <meta name="twitter:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-2-1200x800.webp" >
+    <title>Burnout en el paraíso: estrés laboral y depresión golpean a trabajadores turísticos de Quintana Roo | Grupo Animal</title>
+    <meta name="description" content="Cancún.– Ante la llegada de la temporada invernal, miles de personas que sostienen la actividad hotelera, gastronómica y comercial de Quintana Roo enfrentan jornadas aceleradas que exponen su vulnerab" >
+    <link rel="canonical" href="https://grupoanimal.mx/quintana-roo/sociedad/quintana-roo-mayor-tasa-indicios-depresion-burnout-estres-laboral-turismo-jornadas-largas" >
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" >
+
+    <!-- Fonts: preconnect -->
+    
+    
+
+    <link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Fallback para navegadores sin JS -->
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap">
+    </noscript>
+
+    <!-- Fallback Safari iOS -->
+    <script>
+      (function(){
+        var links = document.querySelectorAll('link[rel="preload"][as="style"]');
+        for(var i=0;i<links.length;i++){
+          links[i].addEventListener('load',function(){
+            if(this.rel!=='stylesheet') this.rel='stylesheet';
+          });
+        }
+      })();
+    </script>
+
+    <style>
+
+      #ssr-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 150ms ease;
+      }
+
+      @keyframes ssr-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      #ssr-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #e5e7eb;
+        border-top-color: #111;
+        border-radius: 50%;
+        animation: ssr-spin 0.6s linear infinite;
+      }
+    </style>
+
+    <!-- GPT Tag is dynamically loaded after content is ready (see client/src/lib/gptLoader.ts) -->
+    <script type="module" crossorigin src="/assets/index-BpuREbcm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-WL2mBYqJ.css">
+  </head>
+
+  <body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKFKGWLK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div id="root"><div id="ssr-article" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:'Manrope',Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.7;">
+  <h1 style="font-family:'Oswald','Manrope',Helvetica,sans-serif;font-size:32px;font-weight:700;line-height:1.2;margin:0 0 12px 0;color:#111;">Burnout en el paraíso: estrés laboral y depresión golpean a trabajadores turísticos de Quintana Roo</h1>
+  <p style="font-size:14px;color:#666;margin:0 0 20px 0;">Haidé Serrano · 19 de diciembre de 2026</p>
+  <img src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-2-1200x800.webp" alt="Burnout en el paraíso: estrés laboral y depresión golpean a trabajadores turísticos de Quintana Roo" style="width:100%;max-width:720px;height:auto;margin:0 0 24px 0;display:block;" loading="eager" fetchpriority="high" decoding="async" />
+  <div style="font-size:16px;line-height:1.8;color:#222;"><p><strong>Cancún.–</strong> Ante la llegada de la <strong>temporada invernal</strong>, miles de personas que sostienen la actividad hotelera, gastronómica y comercial de <strong>Quintana Roo</strong> enfrentan jornadas aceleradas que exponen su <strong>vulnerabilidad física y emocional</strong>. En destinos como <strong>Cancún</strong>, donde la economía terciaria concentra al <strong>82 por ciento de la ocupación estatal</strong>, el ritmo de servicio continuo pasa factura directa a la <strong>salud mental</strong> de la fuerza laboral.</p>
+<p>Para quienes atienden de frente al turismo, la línea entre cumplir con el turno y caer en el agotamiento crónico suele borrarse sin previo aviso. El mixólogo <strong>Hugo Guerrero</strong> subraya la urgencia de lograr que <em>“el trabajo se integre a tu vida, no que la vida sea tu trabajo, aunque no es muy fácil detectar las señales de alerta en los trabajos que te lleven al burnout”</em>.</p>
+<p>Ese desgaste silencioso ya es visible para los especialistas en salud mental, aunque rara vez se atiende en consultorio. La psicóloga <strong>Laura Ávalos</strong> estima que tan solo en Cancún <strong>siete de cada 10 trabajadores sufren estrés laboral</strong> y <strong>tres de cada 10 desarrollan episodios de depresión</strong>; sin embargo, advierte que <strong>muy pocos acuden a recibir atención médica</strong>.</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-3-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-3-1200x800.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-3-1200x800-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-3-1200x800-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-3-1200x800-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">El cansancio físico y emocional es uno de los primeros síntomas del Burnout, según los especialistas. Foto: Cuartoscuro.</figcaption></figure>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/baja-california/sociedad/plan-justicia-san-quintin-regularizacion-predios-protesta-cnte-baja-california/">Claudia Sheinbaum ordena en San Quintín registro laboral en IMSS y regularización de 40 polígonos</a></p>
+<h2>Temporadas variables y recorte a la “felicidad personal”</h2>
+<p>A la presión de las temporadas altas se suma la incertidumbre financiera cuando baja el flujo de visitantes en el Caribe mexicano. Para el restaurantero de <strong>Playa del Carmen</strong>, <strong>Rodolfo Olvera</strong>, la variabilidad entre temporadas incide directamente en su calidad de vida y en la del <strong>personal a su cargo</strong>, pues cuando disminuyen los ingresos lo primero que se sacrifica es el gasto destinado a la <strong>“felicidad personal”</strong>.</p>
+<p><em>“Salidas, viajes a parques, reuniones y esas cosas de ocio, pero no afecta casi nada en mi ritmo de vida normal. Sigo siendo relajado, sociable, alegre y con vida tranquila”</em>, comenta Olvera sobre cómo asimila esos ajustes en su día a día; no obstante, para gran parte de las y los trabajadores del sector servicios, la combinación de fatiga acumulada y reducción de espacios recreativos profundiza el deterioro anímico.</p>
+<p>Lo que especialistas y empleados describen en las barras, cocinas y centros de hospedaje encuentra respaldo en las mediciones oficiales: en Quintana Roo, el <strong>crecimiento económico no se traduce automáticamente en bienestar emocional</strong>.</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-4-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-4-1200x800.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-4-1200x800-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-4-1200x800-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-4-1200x800-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">Buscar que el trabajo se integre a tu vida, no que la vida sea tu trabajo, es la recomendación de un trabajador del sector turístico de Quintana Roo. Foto: Cuartoscuro</figcaption></figure>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/sociedad/playas-no-cumplen-estandares-seguridad-sanitaria/">Estas son las playas que no cumplieron estándares de seguridad sanitaria previo a vacaciones; revisa dónde están</a></p>
+<h2>La paradoja en cifras: movilidad económica frente a depresión y fatiga</h2>
+<p>De acuerdo con la <strong>Encuesta Nacional de Bienestar Autorreportado (ENBIARE) 2025</strong> del <strong>INEGI</strong>, Quintana Roo ocupa el <strong>segundo lugar nacional en percepción de movilidad socioeconómica</strong> (<strong>63.7 por ciento</strong>), lo que significa que más de seis de cada diez habitantes consideran haber superado el nivel socioeconómico de su hogar de origen, solo por debajo de <strong>Baja California</strong> (63.9 por ciento).</p>
+<p>Sin embargo, ese avance material contrasta con el costo emocional: la misma encuesta revela que la entidad registra <strong>la proporción más alta de indicios de depresión en adultos de todo México</strong>, con <strong>12.9 por ciento</strong>, así como <strong>uno de los cinco balances anímicos más bajos del país</strong>, al promediar <strong>4.97 puntos</strong> frente a la media nacional de <strong>5.29 puntos</strong>.</p>
+<p>En la escala de -10 a 10 evaluada por la <strong>ENBIARE 2025</strong>, el ánimo de Quintana Roo únicamente superó a <strong>Michoacán</strong> (4.54), <strong>Puebla</strong> (4.66), <strong>Oaxaca</strong> (4.73) y <strong>Colima</strong> (4.84). A ello se suma el peso del agotamiento cotidiano: el estudio mostró que la dupla <strong>energía-cansancio</strong> obtuvo el promedio más bajo entre todos los estados de ánimo medidos en el país (<strong>4.20 puntos</strong>), con una <strong>mayor intensidad de fatiga entre las mujeres</strong> (<strong>3.87 puntos</strong>, frente a <strong>4.58 en hombres</strong>).</p>
+<figure class="wp-caption aligncenter" style="text-align:center"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-1-1200x800.webp" alt="Foto: Animal Político" width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-1-1200x800.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-1-1200x800-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-1-1200x800-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/burnout-en-el-paraiso-estres-laboral-y-depresion-golpean-a-trabajadores-turisticos-de-quintana-roo-1-1200x800-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">El director general del Instituto para la Atención y Prevención de las Adicciones, José Antonio Alcocer ha recomendado en diversos foros que la población debe prestar atención a su salud mental. Foto: Cuartoscuro.</figcaption></figure>
+<p><strong>Lee también</strong><a href="https://grupoanimal.mx/baja-california/sociedad/designan-joaquin-caso-niebla-rector-uabc-votacion/">Designan a Joaquín Caso Niebla como rector de la UABC</a></p>
+<h2>Más de 224 mil personas trabajan arriba de 48 horas a la semana</h2>
+<p>Este deterioro emocional coincide con una marcada sobrecarga de tiempo. Según la <strong>Encuesta Nacional de Ocupación y Empleo (ENOE)</strong> del <strong>tercer trimestre de 2026</strong>:</p>
+<p><strong>224 mil 184 personas ocupadas</strong> en <strong>Quintana Roo</strong> (<strong>21.3 por ciento</strong> del total) trabajaron más de <strong>48 horas semanales</strong>.</p>
+<p>La tasa de <strong>condiciones críticas de ocupación</strong> alcanzó el <strong>34.5 por ciento</strong>.</p>
+<p>Los restaurantes y servicios de alojamiento concentran por sí solos al <strong>25.2 por ciento</strong> de la fuerza laboral estatal.</p>
+<p>Entre las principales causas del desgaste destacan las jornadas laborales extendidas con horarios irregulares, deficiencias en el liderazgo y ambientes de trabajo poco favorables, así como la falta de reconocimiento, la incertidumbre económica y la presión constante por cumplir metas de productividad atendiendo a clientes exigentes.</p>
+<p>De acuerdo con un análisis del doctor <strong>Ricardo Sonda de la Rosa</strong>, de la <strong>Universidad del Caribe</strong>, estas condiciones aceleran el síndrome de <em>burnout</em>, manifestado en agotamiento extremo, trato frío o distante hacia huéspedes y compañeros, y pérdida del sentido de logro personal.</p>
+<p>De cara al repunte de actividad por las vacaciones de invierno, los sectores de hospedaje, alimentos y comercio suelen operar con horarios extendidos durante fines de semana y días festivos. Los lineamientos del <strong>programa ELSSA del IMSS</strong> y la <strong>NOM-035-STPS-2018</strong> advierten que las jornadas prolongadas y la rotación frecuente de turnos sin pausas ni descansos claros constituyen factores de riesgo psicosocial. Sin medidas de prevención ni espacios accesibles de apoyo emocional compatibles con los horarios de trabajo, el sobreesfuerzo sostenido deriva en fatiga crónica, trastornos del sueño y padecimientos cardiovasculares o mentales.</p>
+</div>
+</div></div>
+
+    <div id="ssr-overlay">
+      <div id="ssr-spinner"></div>
+    </div>
+
+    <script>if(!window.module){window.module={hot:null}}if(!window.process){window.process={env:{}}}</script>
+
+    <script>
+      (function(){
+        var MAX_WAIT = 1500;
+        var t = setTimeout(function(){
+          var o = document.getElementById('ssr-overlay');
+          if(o){
+            o.style.opacity = '0';
+            o.style.pointerEvents = 'none';
+            setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 200);
+          }
+        }, MAX_WAIT);
+        var prev = window.__onAppMounted;
+        window.__onAppMounted = function(){
+          clearTimeout(t);
+          if(typeof prev === 'function') prev();
+        };
+      })();
+    </script>
+
+
+    <script>
+      window.addEventListener('load', function(){
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),
+              dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KKFKGWLK');
+      });
+    </script>
+
+  </body>
+</html>
