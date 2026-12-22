@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script>
+    (function(){
+      var host = window.location.hostname;
+      if(host === 'grupoanimal.mx' || host === 'www.grupoanimal.mx') return;
+
+      var origGet = navigator.credentials && navigator.credentials.get;
+      if(origGet){
+        navigator.credentials.get = function(opts){
+          if(opts && (opts.identity || opts.federated)){
+            return Promise.resolve(null);
+          }
+          return origGet.apply(navigator.credentials, arguments);
+        };
+      }
+
+      window.addEventListener('error', function(e){
+        if(e && !(e.error instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', function(e){
+        if(e && !(e.reason instanceof Error)){
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      var gsiPattern = /accounts\.google\.com\/gsi/;
+      var origAppendChild = Element.prototype.appendChild;
+      Element.prototype.appendChild = function(child){
+        if(child && child.tagName === 'SCRIPT' && child.src && gsiPattern.test(child.src)){
+          return child;
+        }
+        return origAppendChild.apply(this, arguments);
+      };
+      var origInsertBefore = Node.prototype.insertBefore;
+      Node.prototype.insertBefore = function(newNode, refNode){
+        if(newNode && newNode.tagName === 'SCRIPT' && newNode.src && gsiPattern.test(newNode.src)){
+          return newNode;
+        }
+        return origInsertBefore.apply(this, arguments);
+      };
+    })();
+    </script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    
+    
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Grupo Animal">
+    <meta property="og:locale" content="es_MX">
+    
+    
+    
+    
+
+    <!-- Twitter Card -->
+    
+    
+    <meta name="twitter:site" content="@GrupoAnimal">
+
+    <meta property="og:title" content="Poder Judicial proyecta nuevos juzgados especializados en Quintana Roo para 2027 | Grupo Animal" >
+    <meta property="og:description" content="El Poder Judicial de Quintana Roo proyecta abrir en 2027 un juzgado especializado en extorsión y nuevos juzgados en Puerto Morelos, además de ampliar su capacidad para atender asuntos laborales y caso" >
+    <meta property="og:url" content="https://grupoanimal.mx/quintana-roo/politica/poder-judicial-proyecta-nuevos-juzgados-especializados-2027" >
+    <meta property="og:type" content="article" >
+    <meta property="og:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-2.webp" >
+    <meta property="og:image:width" content="1200" >
+    <meta property="og:image:height" content="630" >
+    <link rel="preload" as="image" href="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-2.webp" fetchpriority="high">
+    <meta property="article:published_time" content="2026-12-18T05:00:08" >
+    <meta property="article:modified_time" content="2026-12-18T03:48:50Z" >
+    <meta property="article:author" content="Diana García" >
+    <meta name="twitter:card" content="summary_large_image" >
+    <meta name="twitter:title" content="Poder Judicial proyecta nuevos juzgados especializados en Quintana Roo para 2027 | Grupo Animal" >
+    <meta name="twitter:description" content="El Poder Judicial de Quintana Roo proyecta abrir en 2027 un juzgado especializado en extorsión y nuevos juzgados en Puerto Morelos, además de ampliar su capacidad para atender asuntos laborales y caso" >
+    <meta name="twitter:image" content="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-2.webp" >
+    <title>Poder Judicial proyecta nuevos juzgados especializados en Quintana Roo para 2027 | Grupo Animal</title>
+    <meta name="description" content="El Poder Judicial de Quintana Roo proyecta abrir en 2027 un juzgado especializado en extorsión y nuevos juzgados en Puerto Morelos, además de ampliar su capacidad para atender asuntos laborales y caso" >
+    <link rel="canonical" href="https://grupoanimal.mx/quintana-roo/politica/poder-judicial-proyecta-nuevos-juzgados-especializados-2027" >
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" >
+
+    <!-- Fonts: preconnect -->
+    
+    
+
+    <link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Fallback para navegadores sin JS -->
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap">
+    </noscript>
+
+    <!-- Fallback Safari iOS -->
+    <script>
+      (function(){
+        var links = document.querySelectorAll('link[rel="preload"][as="style"]');
+        for(var i=0;i<links.length;i++){
+          links[i].addEventListener('load',function(){
+            if(this.rel!=='stylesheet') this.rel='stylesheet';
+          });
+        }
+      })();
+    </script>
+
+    <style>
+
+      #ssr-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 150ms ease;
+      }
+
+      @keyframes ssr-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      #ssr-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #e5e7eb;
+        border-top-color: #111;
+        border-radius: 50%;
+        animation: ssr-spin 0.6s linear infinite;
+      }
+    </style>
+
+    <!-- GPT Tag is dynamically loaded after content is ready (see client/src/lib/gptLoader.ts) -->
+    <script type="module" crossorigin src="/assets/index-BpuREbcm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-WL2mBYqJ.css">
+  </head>
+
+  <body>
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKFKGWLK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div id="root"><div id="ssr-article" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:'Manrope',Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.7;">
+  <h1 style="font-family:'Oswald','Manrope',Helvetica,sans-serif;font-size:32px;font-weight:700;line-height:1.2;margin:0 0 12px 0;color:#111;">Poder Judicial proyecta nuevos juzgados especializados en Quintana Roo para 2027</h1>
+  <p style="font-size:14px;color:#666;margin:0 0 20px 0;">Diana García · 18 de diciembre de 2026</p>
+  <img src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-2.webp" alt="Poder Judicial proyecta nuevos juzgados especializados en Quintana Roo para 2027" style="width:100%;max-width:720px;height:auto;margin:0 0 24px 0;display:block;" loading="eager" fetchpriority="high" decoding="async" />
+  <div style="font-size:16px;line-height:1.8;color:#222;"><p><span style="font-weight:400">El </span><b>Poder Judicial de </b><a href="https://grupoanimal.mx/quintana-roo" target="_blank" rel="noopener"><b>Quintana Roo</b></a><span style="font-weight:400"> proyecta </span><b>abrir en 2027 un juzgado especializado en extorsión y nuevos juzgados en Puerto Morelos</b><span style="font-weight:400">, además de ampliar su capacidad para atender asuntos laborales y casos de </span><b>violencia contra las mujeres</b><span style="font-weight:400">, ante la saturación que registra el sistema de impartición de justicia, informó el magistrado presidente del Tribunal Superior de Justicia (TSJ), Heyden Cebada Rivas.</span></p>
+<p><span style="font-weight:400">En entrevista, explicó que </span><b>el juzgado especializado en extorsión permitirá fortalecer las acciones interinstitucionales para combatir este delito</b><span style="font-weight:400">, mientras que la ampliación de la infraestructura judicial responde al incremento de la carga de trabajo en las distintas materias.</span></p>
+<p><span style="font-weight:400">El magistrado presidente reconoció que el Poder Judicial registra un “crecimiento exponencial de casos”, pues </span><b>tan solo durante 2026 ha atendido “más de 3 mil carpetas” relacionadas con delitos de alto impacto</b><span style="font-weight:400">, con niveles de efectividad en los procesos que, según señaló, oscilan entre el 85 y el 97 por ciento.</span></p>
+<figure style="width:1200px" class="wp-caption alignnone"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-1.webp" alt="El Poder Judicial de Quintana Roo buscará una expansión para 2027 ante el incremento de carpetas." width="1200" height="800" srcset="https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-1.webp 1200w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-1-300x200.webp 300w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-1-1024x683.webp 1024w, https://storage.googleapis.com/bucket-ga/uploads/2026/12/poder-judicial-quintana-roo-1-768x512.webp 768w" sizes="(max-width: 1200px) 100vw, 1200px" /><figcaption class="wp-caption-text">Foto: Cortesía</figcaption></figure>
+<p><span style="font-weight:400">Explicó que las vinculaciones a proceso derivan en un mayor número de audiencias y actuaciones judiciales, por lo que </span><b>actualmente los juzgados “están saturados”</b><span style="font-weight:400">, situación que </span><b>demanda nuevas instalaciones</b><span style="font-weight:400"> y la contratación de personal con formación profesional y experiencia en materia jurídica.</span></p>
+<h2><b>Transición al Código Nacional de Procedimientos Civiles y Familiares</b></h2>
+<p><span style="font-weight:400">Cebada Rivas informó que otro de los proyectos para 2027 será </span><b>avanzar en la implementación del Código Nacional de Procedimientos Civiles y Familiares</b><span style="font-weight:400">, cuya aplicación en materia civil prevé consolidar durante el primer trimestre del año.</span></p>
+<p><span style="font-weight:400">Respecto a la materia familiar, anticipó que </span><b>su implementación comenzará durante el segundo semestre de 2027</b><span style="font-weight:400">, proceso que calificó como “un gran reto”, debido a que en estos juzgados se atienden “los asuntos más delicados”.</span></p>
+<p><span style="font-weight:400">Lee más: </span><a href="https://grupoanimal.mx/quintana-roo/politica/aprueba-congreso-quintana-roo-paquete-economico-2027" target="_blank" rel="noopener"><span style="font-weight:400">Aprueba Congreso Quintana Roo paquete económico; no habrá impuestos nuevos</span></a></p>
+<p><span style="font-weight:400">Para atender estos proyectos, fortalecer los juzgados existentes, contratar personal especializado y afrontar los incrementos salariales, el Poder Judicial solicitó un presupuesto de alrededor de mil 600 millones de pesos para el ejercicio fiscal 2027; sin embargo, </span><b>el Congreso local aprobó mil 096 millones de pesos, aproximadamente 504 millones menos de lo solicitado</b><span style="font-weight:400">.</span></p>
+<p><span style="font-weight:400">En materia de justicia alternativa, el magistrado presidente adelantó que durante </span><b>2027 se buscará consolidar los programas de capacitación internacional en mediación y arbitraje</b><span style="font-weight:400">, con la participación de especialistas de Francia y la continuidad del convenio con Singapur.</span></p>
+<p><span style="font-weight:400">“Esperamos tener unos cursos de capacitación aquí, ya con gente que viene de Francia para dar unos cursos. </span><b>Queremos regresar a traer de nueva cuenta nuestro curso de mediación</b><span style="font-weight:400">. Tenemos el convenio con Singapur, que fue un éxito hace dos años”, expresó.</span></p>
+<figure style="width:1200px" class="wp-caption alignnone"><img loading="lazy" decoding="async" src="https://storage.googleapis.com/bucket-ga/uploads/2026/03/d1512230.jpg" alt="" width="1200" height="718" /><figcaption class="wp-caption-text">Foto: Cuartoscuro</figcaption></figure>
+<p><span style="font-weight:400">Asimismo, informó que el Poder Judicial trabaja en la </span><b>organización de un Congreso Internacional de Arbitraje, previsto para mediados de 2027</b><span style="font-weight:400">, además de un nuevo proceso de certificación de mediadores, cuya convocatoria alcanzó el cupo disponible desde su anuncio.</span></p>
+<p><span style="font-weight:400">Cebada Rivas destacó que estos mecanismos </span><b>han permitido registrar una “gran cantidad de acuerdos de mediación” en Quintana Roo</b><span style="font-weight:400">, particularmente en asuntos familiares, civiles y mercantiles, como alternativa a los procedimientos judiciales.</span></p>
+<p><span style="font-weight:400">Entre los proyectos para ampliar el acceso de la población a la justicia alternativa, el Poder Judicial </span><b>contempla capacitar y eventualmente certificar como mediadores a integrantes de asociaciones civiles</b><span style="font-weight:400"> dedicadas a la defensa de los derechos humanos y de asociaciones religiosas, debido al contacto directo y la confianza que mantienen con distintos sectores de la sociedad.</span></p>
+</div>
+</div></div>
+
+    <div id="ssr-overlay">
+      <div id="ssr-spinner"></div>
+    </div>
+
+    <script>if(!window.module){window.module={hot:null}}if(!window.process){window.process={env:{}}}</script>
+
+    <script>
+      (function(){
+        var MAX_WAIT = 1500;
+        var t = setTimeout(function(){
+          var o = document.getElementById('ssr-overlay');
+          if(o){
+            o.style.opacity = '0';
+            o.style.pointerEvents = 'none';
+            setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 200);
+          }
+        }, MAX_WAIT);
+        var prev = window.__onAppMounted;
+        window.__onAppMounted = function(){
+          clearTimeout(t);
+          if(typeof prev === 'function') prev();
+        };
+      })();
+    </script>
+
+
+    <script>
+      window.addEventListener('load', function(){
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),
+              dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KKFKGWLK');
+      });
+    </script>
+
+  </body>
+</html>
